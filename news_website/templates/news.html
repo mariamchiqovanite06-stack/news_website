@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}All News{% endblock %}
+
+{% block content %}
+    <h2>All News Articles</h2>
+
+    {% if news %}
+        {% for item in news %}
+            <a href="#" class="article-link">
+    <article>
+        <h3>{{ item.title }}</h3>
+        <p class="date">{{ item.date }}</p>
+        <p>{{ item.summary }}</p>
+        {% if item.content and item.content != item.summary %}
+            <p><em>{{ item.content|truncate(180) }}</em></p>
+        {% endif %}
+    </article>
+</a>
+        {% endfor %}
+    {% else %}
+        <p>No articles yet.</p>
+    {% endif %}
+
+    <p style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('add_news') }}" class="btn">Add New Article</a>
+    </p>
+{% endblock %}

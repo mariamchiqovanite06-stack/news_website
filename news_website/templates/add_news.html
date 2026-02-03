@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Add News{% endblock %}
+
+{% block content %}
+    <h2>Add New Article</h2>
+
+    <form method="POST" class="news-form">
+        <label for="title">Title*:</label><br>
+        <input type="text" id="title" name="title" required><br><br>
+
+        <label for="summary">Summary*:</label><br>
+        <textarea id="summary" name="summary" rows="3" required></textarea><br><br>
+
+        <label for="content">Full Content (optional):</label><br>
+        <textarea id="content" name="content" rows="8"></textarea><br><br>
+
+        <button type="submit" class="btn">Publish Article</button>
+    </form>
+
+    <p><a href="{{ url_for('news_page') }}">← Back to all news</a></p>
+{% endblock %}

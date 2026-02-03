@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h2>Latest News</h2>
+
+    {% if recent_news %}
+        {% for item in recent_news %}
+           <a href="#" class="article-link">
+    <article>
+        <h3>{{ item.title }}</h3>
+        <p class="date">{{ item.date }}</p>
+        <p>{{ item.summary }}</p>
+        {% if item.content and item.content != item.summary %}
+            <p><em>{{ item.content|truncate(180) }}</em></p>
+        {% endif %}
+    </article>
+</a>
+        {% endfor %}
+    {% else %}
+        <p>No news yet. Be the first to <a href="{{ url_for('add_news') }}">add one</a>!</p>
+    {% endif %}
+
+    <p style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('news_page') }}" class="btn">View All News →</a>
+    </p>
+{% endblock %}
